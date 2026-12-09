@@ -1,0 +1,27 @@
+[project]
+name = "unidata"
+version = "0.1.0"
+description = "Convert raw robot / humanoid / egocentric datasets into the LeRobot v3 format."
+requires-python = ">=3.10"
+dependencies = [
+    "lerobot>=0.4.0",
+    "numpy",
+    "opencv-python",
+    "pillow",
+    "h5py",
+    "zarr",
+    "zstandard",
+    "scipy",
+]
+
+[project.optional-dependencies]
+# tools/HumanoidEveryday/add_fingertips.py — pinocchio forward kinematics to
+# synthesize fingertip keypoints for the HE 48-D hand-action space.
+humanoideveryday = ["pin"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["unidata*"]

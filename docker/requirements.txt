@@ -1,0 +1,18 @@
+# Pinned to the versions of the known-good environment (Python 3.11) -- the
+# load-bearing ones for conversion. Everything else rides in as their deps.
+# NOTE: torch/torchvision are installed separately in the Dockerfile from the
+# CPU wheel index (conversion never touches CUDA); keep those pins in sync there.
+lerobot==0.4.4
+av==15.1.0                          # pyav wheel bundles ffmpeg WITH libsvtav1 (the encode lane)
+torchcodec==0.10.0
+numpy==2.2.6
+opencv-python-headless==4.12.0.88   # headless: no GUI libs in the container
+pillow==12.2.0
+h5py==3.16.0
+zarr==3.1.6
+zstandard==0.25.0
+scipy==1.17.1
+datasets==4.8.5
+pandas==3.0.3
+pyarrow==24.0.0
+pin==4.1.0                          # pinocchio, for tools/HumanoidEveryday/add_fingertips.py
